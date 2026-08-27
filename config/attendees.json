@@ -1,0 +1,14 @@
+{
+  "Jane Doe": {
+    "id": "REPLACE_WITH_AAD_OBJECT_ID",
+    "email": "jane.doe@example.com",
+    "displayName": "Jane Doe",
+    "aliases": ["Jane"]
+  },
+  "John Smith": {
+    "id": "REPLACE_WITH_AAD_OBJECT_ID",
+    "email": "john.smith@example.com",
+    "displayName": "John Smith",
+    "aliases": ["John"]
+  }
+}

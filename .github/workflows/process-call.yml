@@ -1,0 +1,51 @@
+name: Process Call Notes
+
+on:
+  workflow_dispatch:
+    inputs:
+      meeting_series_id:
+        description: "Meeting series id from config/meetings.json"
+        required: true
+      join_url:
+        description: "Teams meeting join URL (omit if passing online_meeting_id)"
+        required: false
+      online_meeting_id:
+        description: "Online meeting id (omit if passing join_url)"
+        required: false
+      next_call_date:
+        description: "Date (YYYY-MM-DD) of the next occurrence of this meeting, to enable the day-before reminder"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm ci
+
+      - run: npm run process-call
+        env:
+          MEETING_SERIES_ID: ${{ inputs.meeting_series_id }}
+          MEETING_JOIN_URL: ${{ inputs.join_url }}
+          ONLINE_MEETING_ID: ${{ inputs.online_meeting_id }}
+          NEXT_CALL_DATE: ${{ inputs.next_call_date }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Commit notes and action items
+        run: |
+          git config user.name "team-meeting-agent"
+          git config user.email "actions@users.noreply.github.com"
+          git add data config
+          git diff --cached --quiet || git commit -m "Record notes and action items for ${{ inputs.meeting_series_id }}"
+          git push
