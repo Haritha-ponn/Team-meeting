@@ -1,0 +1,10 @@
+[
+  {
+    "id": "weekly-sync",
+    "name": "Weekly Team Sync",
+    "organizerUserId": "REPLACE_WITH_ORGANIZER_AAD_OBJECT_ID",
+    "teamId": "REPLACE_WITH_TEAMS_TEAM_ID",
+    "channelId": "REPLACE_WITH_TEAMS_CHANNEL_ID",
+    "nextCallDate": null
+  }
+]

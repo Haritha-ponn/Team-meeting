@@ -1,0 +1,18 @@
+{
+  "name": "team-meeting-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Agent that turns Microsoft Teams call transcripts into notes/MoM/action items, posts them to Teams, and reminds owners before the next call.",
+  "scripts": {
+    "process-call": "node scripts/process-call.mjs",
+    "send-reminders": "node scripts/send-reminders.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1",
+    "@azure/msal-node": "^2.13.1"
+  }
+}
